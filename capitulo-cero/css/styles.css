@@ -1,0 +1,134 @@
+/* Editable Theme Design Tokens (RGB triplets allow Tailwind opacity utilities) */
+:root {
+  --c-espresso-950: 19 16 13;
+  --c-espresso-900: 24 20 16;
+  --c-espresso-850: 31 25 20;
+  --c-espresso-800: 39 32 25;
+  --c-espresso-700: 56 46 36;
+
+  --c-copper-400: 235 141 54;
+  --c-copper-500: 223 126 38;
+  --c-copper-600: 199 105 24;
+  --c-copper-700: 156 78 14;
+
+  --c-cream-50: 245 241 235;
+  --c-cream-100: 236 231 223;
+  --c-cream-200: 220 212 200;
+  --c-cream-300: 191 182 168;
+  --c-cream-400: 153 143 130;
+
+  --bg-main: #161310;
+  --hero-bg-image: none;
+}
+
+/* Base background matching the warm dark studio tone of the reference */
+body {
+  background-color: var(--bg-main);
+  color: rgb(var(--c-cream-100));
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Warm radial studio glow behind the hero centerpiece (supports custom uploaded background) */
+.hero-studio-bg {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 50% 42%, rgb(var(--c-copper-600) / 0.22) 0%, rgb(var(--c-espresso-900) / 0.72) 45%, rgb(var(--c-espresso-950) / 0.96) 86%),
+    var(--hero-bg-image);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Subtle analog film grain overlay for warm editorial depth */
+.studio-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #14110e;
+}
+::-webkit-scrollbar-thumb {
+  background: #362c22;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #df7e26;
+}
+
+/* Interactive audio scrubber hover & active state */
+.scrubber-track:hover .scrubber-thumb {
+  transform: translate(-50%, -50%) scale(1.25);
+  box-shadow: 0 0 14px rgba(223, 126, 38, 0.75);
+}
+
+/* Gentle breathing glow on active play button */
+@keyframes pulseRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(223, 126, 38, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(223, 126, 38, 0);
+  }
+}
+.play-ring-active {
+  animation: pulseRing 2.6s infinite ease-in-out;
+}
+
+/* Direct Click-to-Edit Highlight Mode */
+body.edit-mode-active [data-edit-tab] {
+  position: relative;
+  cursor: pointer !important;
+  outline: 1.5px dashed rgb(var(--c-copper-500) / 0.65);
+  outline-offset: 4px;
+  border-radius: 6px;
+  transition: outline-color 0.2s, background-color 0.2s;
+}
+body.edit-mode-active [data-edit-tab]:hover {
+  outline-color: rgb(var(--c-copper-400));
+  background-color: rgb(var(--c-copper-500) / 0.08);
+}
+
+/* Subtle pulse highlight when jumping to an input field inside Admin Panel */
+@keyframes fieldHighlight {
+  0% { box-shadow: 0 0 0 3px rgb(var(--c-copper-400) / 0.85); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--c-copper-400) / 0); }
+}
+.admin-field-focus {
+  animation: fieldHighlight 1.3s ease-out;
+}
+
+/* Styled inputs inside Admin Panel */
+.admin-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  background-color: rgb(var(--c-espresso-950));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.8125rem;
+  color: rgb(var(--c-cream-50));
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.admin-input:focus {
+  outline: none;
+  border-color: rgb(var(--c-copper-500));
+  box-shadow: 0 0 0 2px rgb(var(--c-copper-500) / 0.2);
+}
+.admin-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgb(var(--c-cream-300));
+  margin-bottom: 0.35rem;
+}
