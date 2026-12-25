@@ -59,16 +59,33 @@ function exportStandaloneHtml() {
   closeAdminPanel();
   closeArticleModal();
   closeCodeExplorer();
+  closeAdminAuthModal();
   toggleDirectEditMode(false);
   setTimeout(() => {
     const snapshot = buildCleanSnapshot();
     const serialized = JSON.stringify(snapshot).replace(/<\/script/gi, '<\\/script');
-    let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    html = html.replace(/<script id="saved-snapshot">[\s\S]*?<\/script>\s*/gi, '');
-    const injectTag = `<script id="saved-snapshot">window.__CAPITULO_CERO_SNAPSHOT__ = ${serialized};<\/script>\n</head>`;
-    html = html.replace('</head>', injectTag);
+    const docClone = document.documentElement.cloneNode(true);
+    const cloneBody = docClone.querySelector('body');
+    if (cloneBody) {
+      cloneBody.classList.remove('admin-unlocked', 'edit-mode-active');
+      cloneBody.style.overflow = '';
+    }
+    const pinInput = docClone.querySelector('#adm-new-pin');
+    if (pinInput) pinInput.setAttribute('value', '');
+    const authInput = docClone.querySelector('#admin-auth-input');
+    if (authInput) authInput.setAttribute('value', '');
+    const oldSnap = docClone.querySelector('#saved-snapshot');
+    if (oldSnap) oldSnap.remove();
+    const headEl = docClone.querySelector('head');
+    if (headEl) {
+      const snapScript = document.createElement('script');
+      snapScript.id = 'saved-snapshot';
+      snapScript.textContent = `window.__CAPITULO_CERO_SNAPSHOT__ = ${serialized};`;
+      headEl.appendChild(snapScript);
+    }
+    const html = '<!DOCTYPE html>\n' + docClone.outerHTML;
     triggerDownload('index.html', html, 'text/html;charset=utf-8');
-    showToast('HTML actualizado descargado y listo para publicar');
+    showToast('HTML actualizado descargado (editor oculto para el público)');
   }, 320);
 }
 
@@ -154,7 +171,8 @@ function buildReadmeMd() {
     '',
     '## Cómo editar y escalar',
     '',
-    '- Para agregar episodios, libros o cambiar textos sin código: abre el **Panel de Administrador** (`Ctrl+Shift+E`) y guarda los cambios en `js/data.js` o descarga un respaldo JSON.',
+    '- Los controles de edición están ocultos para los visitantes. Para desbloquear el **Panel de Administrador**, pulsa `Ctrl+Shift+E` (`Cmd+Shift+E` en Mac), haz 5 clics en el logotipo o en el `0` del pie de página, o abre `index.html?admin`.',
+    '- Para agregar episodios, libros o cambiar textos sin código: abre el **Panel de Administrador** y guarda los cambios en `js/data.js` o descarga un respaldo JSON.',
     '- Para personalizar colores base o efectos visuales: edita `css/styles.css`.',
     '- Para agregar tus archivos MP3/WAV propios, crea una carpeta `assets/audio/` y apunta `audioUrl` a `"assets/audio/ep01.mp3"` en `js/data.js`.',
     '',
@@ -171,12 +189,15 @@ function buildCleanIndexHtml() {
   // Clean transient runtime states & overlays so exported index.html starts fresh
   const body = clone.querySelector('body');
   if (body) {
-    body.classList.remove('edit-mode-active');
+    body.classList.remove('edit-mode-active', 'admin-unlocked');
     body.style.overflow = '';
   }
-
-  const savedSnap = clone.querySelector('#saved-snapshot');
-  if (savedSnap) savedSnap.remove();
+  const pinInput = clone.querySelector('#adm-new-pin');
+  if (pinInput) pinInput.setAttribute('value', '');
+  const authInput = clone.querySelector('#admin-auth-input');
+  if (authInput) authInput.setAttribute('value', '');
+  const authErr = clone.querySelector('#admin-auth-error');
+  if (authErr) authErr.classList.add('hidden');
 
   ['#admin-panel', '#nav-drawer'].forEach(sel => {
     const el = clone.querySelector(sel);
@@ -191,7 +212,7 @@ function buildCleanIndexHtml() {
     }
   });
 
-  ['#article-modal', '#code-explorer-modal'].forEach(sel => {
+  ['#article-modal', '#code-explorer-modal', '#admin-auth-modal'].forEach(sel => {
     const el = clone.querySelector(sel);
     if (el) {
       el.classList.add('hidden');
@@ -374,6 +395,10 @@ function downloadModularZip() {
 
 // --- Modular Code Explorer Modal ---
 function openCodeExplorer() {
+  if (!isAdminUnlocked) {
+    openAdminAuthModal(() => openCodeExplorer());
+    return;
+  }
   closeAdminPanel();
   cachedModularFiles = buildModularFiles();
   if (!cachedModularFiles.length) return;

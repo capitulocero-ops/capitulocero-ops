@@ -29,7 +29,8 @@ capitulo-cero/
 
 ## Cómo editar y escalar
 
-- Para agregar episodios, libros o cambiar textos sin código: abre el **Panel de Administrador** (`Ctrl+Shift+E`) y guarda los cambios en `js/data.js` o descarga un respaldo JSON.
+- Los controles de edición están ocultos para los visitantes. Para desbloquear el **Panel de Administrador**, pulsa `Ctrl+Shift+E` (`Cmd+Shift+E` en Mac), haz 5 clics en el logotipo o en el `0` del pie de página, o abre `index.html?admin`.
+- Para agregar episodios, libros o cambiar textos sin código: abre el **Panel de Administrador** y guarda los cambios en `js/data.js` o descarga un respaldo JSON.
 - Para personalizar colores base o efectos visuales: edita `css/styles.css`.
 - Para agregar tus archivos MP3/WAV propios, crea una carpeta `assets/audio/` y apunta `audioUrl` a `"assets/audio/ep01.mp3"` en `js/data.js`.
 

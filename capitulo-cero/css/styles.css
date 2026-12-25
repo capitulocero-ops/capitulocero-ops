@@ -132,3 +132,13 @@ body.edit-mode-active [data-edit-tab]:hover {
   color: rgb(var(--c-cream-300));
   margin-bottom: 0.35rem;
 }
+
+/* Hide all editor / admin UI from public visitors until unlocked */
+body:not(.admin-unlocked) .admin-only-ui {
+  display: none !important;
+}
+body:not(.admin-unlocked) #admin-panel,
+body:not(.admin-unlocked) #code-explorer-modal {
+  visibility: hidden;
+  pointer-events: none;
+}

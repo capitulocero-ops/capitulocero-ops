@@ -1,7 +1,112 @@
 // -----------------------------------------------------------------------
-// 6. ADMIN PANEL STUDIO: TABS, LIVE EDITING & CONTENT CRUD
+// 6. ADMIN PANEL STUDIO: PRIVATE ACCESS, TABS, LIVE EDITING & CRUD
 // -----------------------------------------------------------------------
+function openAdminAuthModal(afterUnlock = null) {
+  if (isAdminUnlocked) {
+    if (typeof afterUnlock === 'function') afterUnlock();
+    return;
+  }
+  pendingAdminAction = afterUnlock;
+  const modal = document.getElementById('admin-auth-modal');
+  const input = document.getElementById('admin-auth-input');
+  const err = document.getElementById('admin-auth-error');
+  if (!modal || !input || !err) return;
+  input.value = '';
+  err.classList.add('hidden');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  setTimeout(() => input.focus(), 80);
+}
+
+function closeAdminAuthModal() {
+  const modal = document.getElementById('admin-auth-modal');
+  const input = document.getElementById('admin-auth-input');
+  const err = document.getElementById('admin-auth-error');
+  pendingAdminAction = null;
+  if (input) input.value = '';
+  if (err) err.classList.add('hidden');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+}
+
+function attemptAdminUnlock(rawKey) {
+  const expected = siteConfig.adminKeyEncoded || defaultSiteConfig.adminKeyEncoded;
+  const err = document.getElementById('admin-auth-error');
+  if (encodeAccessKey(rawKey.trim()) !== expected) {
+    if (err) err.classList.remove('hidden');
+    const input = document.getElementById('admin-auth-input');
+    if (input) {
+      input.select();
+      input.classList.remove('admin-field-focus');
+      void input.offsetWidth;
+      input.classList.add('admin-field-focus');
+    }
+    return false;
+  }
+
+  clearTimeout(adminLockTimer);
+  isAdminUnlocked = true;
+  document.body.classList.add('admin-unlocked');
+  try { sessionStorage.setItem('cc_admin_unlocked', '1'); } catch (e) {}
+
+  const nextAction = pendingAdminAction;
+  closeAdminAuthModal();
+  showToast('Modo editor desbloqueado');
+  if (typeof nextAction === 'function') {
+    nextAction();
+  }
+  return true;
+}
+
+function lockAdminSession() {
+  closeAdminPanel();
+  closeCodeExplorer();
+  toggleDirectEditMode(false);
+  isAdminUnlocked = false;
+  try { sessionStorage.removeItem('cc_admin_unlocked'); } catch (e) {}
+  clearTimeout(adminLockTimer);
+  adminLockTimer = setTimeout(() => {
+    if (!isAdminUnlocked) {
+      document.body.classList.remove('admin-unlocked');
+    }
+  }, 300);
+  showToast('Editor oculto: ahora ves el sitio como el público');
+}
+
+function handleSecretUnlockTap() {
+  if (isDirectEditMode) return;
+  secretTapCount += 1;
+  clearTimeout(secretTapTimer);
+  secretTapTimer = setTimeout(() => {
+    secretTapCount = 0;
+  }, 2200);
+  if (secretTapCount >= 5) {
+    secretTapCount = 0;
+    clearTimeout(secretTapTimer);
+    openAdminPanel('hero');
+  }
+}
+
+function updateAdminAccessKey(newRawKey) {
+  const cleaned = String(newRawKey ?? '').trim();
+  if (cleaned.length < 4) {
+    showToast('La clave debe tener al menos 4 caracteres');
+    return false;
+  }
+  siteConfig.adminKeyEncoded = encodeAccessKey(cleaned);
+  const input = document.getElementById('adm-new-pin');
+  if (input) input.value = '';
+  showToast('Clave de acceso actualizada (descarga el respaldo para conservarla)');
+  return true;
+}
+
 function openAdminPanel(tab = 'hero', focusInputId = null) {
+  if (!isAdminUnlocked) {
+    openAdminAuthModal(() => openAdminPanel(tab, focusInputId));
+    return;
+  }
   populateAdminFields();
   switchAdminTab(tab);
   const panel = document.getElementById('admin-panel');
@@ -47,7 +152,13 @@ function toggleBackdropPeek() {
 }
 
 function toggleDirectEditMode(forceState = null) {
-  isDirectEditMode = forceState !== null ? forceState : !isDirectEditMode;
+  if (forceState === false) {
+    isDirectEditMode = false;
+  } else if (!isAdminUnlocked) {
+    return;
+  } else {
+    isDirectEditMode = forceState !== null ? forceState : !isDirectEditMode;
+  }
   document.body.classList.toggle('edit-mode-active', isDirectEditMode);
   const banner = document.getElementById('direct-edit-banner');
   const btn = document.getElementById('admin-direct-edit-btn');

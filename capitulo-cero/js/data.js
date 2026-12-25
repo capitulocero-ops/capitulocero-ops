@@ -32,7 +32,8 @@ const defaultSiteConfig = {
   "newsletterTitle": "Recibe cada nuevo capítulo en tu correo",
   "newsletterDescription": "Sin ruido ni algoritmos. Una carta cada domingo con el nuevo episodio, tres fragmentos subrayados y una pregunta para tu semana.",
   "newsletterBtnText": "Suscribirme",
-  "footerTagline": "— Libros reales y pausas necesarias."
+  "footerTagline": "— Libros reales y pausas necesarias.",
+  "adminKeyEncoded": "MDAwMA=="
 };
 
 const defaultThemeConfig = {
@@ -50,174 +51,168 @@ const defaultEpisodes = [
     "readTime": "6 min de lectura",
     "durationSec": 1725,
     "initialSec": 252,
-    "title": "El arte de volver a la página uno sin sentir que perdiste el tiempo",
+    "title": "El arte de volver a la página uno sin miedo al borrón",
     "shortLabel": "Ep. 01 · El arte de volver a la página uno",
-    "book": "Cartas a un joven poeta — Rainer Maria Rilke",
+    "book": "Una habitación propia — Virginia Woolf",
     "audioUrl": "",
     "audioName": "",
     "coverUrl": "",
-    "excerpt": "Cerrar un ciclo a la mitad no es un fracaso editorial. Conversamos sobre cómo habitar la incertidumbre y qué libros nos acompañan cuando toca empezar otra vez.",
-    "quote": "“Nadie empieza realmente desde cero: empezamos desde la experiencia de haber leído ya otros capítulos.”",
+    "excerpt": "Hay etapas en las que insistir en un párrafo mal escrito solo agota la voz. Hablamos sobre cerrar el cuaderno a tiempo y abrir una hoja limpia con más oficio.",
+    "quote": "Empezar de nuevo no borra el camino: te entrega el mapa que no tenías la primera vez.",
+    "paragraphs": [
+      "Solemos imaginar los reinicios como grandes rupturas teatrales, cuando en la vida real casi siempre empiezan en silencio: una taza tibia sobre la mesa, un cajón que finalmente se ordena o un libro abandonado que volvemos a abrir en el capítulo uno.",
+      "En este primer episodio conversamos sobre la culpa que acompaña al cambio de rumbo. La cultura de la productividad nos exige sostener cada decisión para siempre, pero la literatura nos enseña algo distinto: los mejores personajes evolucionan precisamente cuando aceptan que la historia tomó un giro inesperado.",
+      "Virginia Woolf escribía sobre la necesidad de contar con espacio propio y tiempo sin interrupciones para pensar con honestidad. Hoy ese cuarto propio también puede ser una pausa semanal donde te permites revisar qué párrafos ya no te representan y cuáles merecen ser reescritos con calma."
+    ],
     "timestamps": [
       {
-        "timeSec": 75,
-        "label": "01:15 · El miedo a la página en blanco"
+        "timeSec": 45,
+        "label": "00:45 · Por qué nos cuesta soltar el borrador"
       },
       {
         "timeSec": 252,
-        "label": "04:12 · Por qué pausar también es avanzar"
+        "label": "04:12 · La diferencia entre rendirse y empezar de nuevo"
       },
       {
-        "timeSec": 890,
-        "label": "14:50 · Lectura comentada de Rilke"
+        "timeSec": 710,
+        "label": "11:50 · Lectura comentada de Virginia Woolf"
       },
       {
-        "timeSec": 1410,
-        "label": "23:30 · Tres preguntas para cerrar el año"
+        "timeSec": 1290,
+        "label": "21:30 · Tres preguntas para tu capítulo cero"
       }
-    ],
-    "paragraphs": [
-      "Hay una idea silenciosa que nos persigue cada vez que decidimos cambiar de dirección: la sospecha de que todo lo caminado antes quedó invalidado. Como si la vida funcionara igual que un borrador que se arruga y se tira al cesto para empezar en una hoja limpia.",
-      "Sin embargo, en los libros reales —esos que tienen esquinas dobladas, subrayados a lápiz y manchas de café— cada página anterior sostiene físicamente la página que estás leyendo hoy. No podrías sostener el capítulo cinco sin el peso acumulado de los cuatro primeros.",
-      "En este episodio inauguramos Capítulo Cero hablando de esas transiciones íntimas que no hacen ruido hacia afuera, pero que por dentro lo reordenan todo: dejar un proyecto que ya no te representa, mudarte de ciudad o simplemente concederte el permiso de cambiar de opinión.",
-      "Volvimos a las cartas que Rainer Maria Rilke escribió entre 1903 y 1908, donde insiste en la paciencia como una forma activa de inteligencia: vivir las preguntas hoy, sin forzar respuestas prematuras, hasta que un día casi sin advertirlo entremos en la respuesta."
     ],
     "comments": [
       {
-        "author": "Valeria M.",
-        "text": "Justo necesitaba escuchar esto hoy antes de tomar una decisión importante. Gracias por la calma."
+        "author": "Mariana G.",
+        "text": "Me acompañó camino a casa justo en una semana de muchos cambios. Gracias por la calma."
       },
       {
         "author": "Diego R.",
-        "text": "El fragmento de Rilke en el minuto 14:50 me acompañó todo el camino a casa."
+        "text": "Subrayé la frase del mapa que no tenías la primera vez."
       }
     ]
   },
   {
     "id": 1,
     "number": "Ep. 02",
-    "category": "Pausas necesarias",
+    "category": "Libros reales",
     "date": "11 Dic, 2026",
     "readTime": "5 min de lectura",
-    "durationSec": 2058,
+    "durationSec": 1580,
     "initialSec": 0,
-    "title": "Leer despacio en una época que confunde velocidad con profundidad",
-    "shortLabel": "Ep. 02 · Leer despacio en una época acelerada",
-    "book": "El aroma del tiempo — Byung-Chul Han",
+    "title": "Subrayar con lápiz: la conversación secreta con los libros que nos salvan",
+    "shortLabel": "Ep. 02 · Subrayar con lápiz",
+    "book": "El infinito en un junco — Irene Vallejo",
     "audioUrl": "",
     "audioName": "",
     "coverUrl": "",
-    "excerpt": "Cuando todo se consume en treinta segundos, sentarse una hora con un libro de papel se convierte en un pequeño acto de resistencia cotidiana.",
-    "quote": "“La demora no es pérdida de tiempo; es el único espacio donde algo puede echar raíces.”",
+    "excerpt": "Los márgenes anotados guardan la memoria de quiénes fuimos al leer una frase. Un ensayo sobre bibliotecas vivas, préstamos generosos y relecturas honestas.",
+    "quote": "Un libro prestado con notas a lápiz es una carta que se contesta años después.",
+    "paragraphs": [
+      "Existe un debate antiguo entre quienes mantienen sus ejemplares impecables y quienes doblan esquinas y llenan los márgenes de fechas. En Capítulo Cero nos inclinamos por el papel vivido: las marcas discretas convierten una edición en un diario compartido.",
+      "Repasamos algunos pasajes de Irene Vallejo para recordar que la lectura nació como un gesto colectivo y resistente. Volver a un libro que leíste hace cinco años revela cuánto cambiaron tus preguntas, incluso cuando las palabras permanecen idénticas.",
+      "Al final del episodio te proponemos elegir un libro de tu repisa, buscar un párrafo subrayado y escribir en una hoja aparte por qué hoy te suena diferente."
+    ],
     "timestamps": [
       {
-        "timeSec": 110,
-        "label": "01:50 · La fatiga de la pantalla infinita"
+        "timeSec": 30,
+        "label": "00:30 · Rituales de lectura nocturna"
       },
       {
-        "timeSec": 640,
-        "label": "10:40 · El ritual del subrayado a lápiz"
+        "timeSec": 420,
+        "label": "07:00 · Los libros como refugio portátil"
       },
       {
-        "timeSec": 1320,
-        "label": "22:00 · Byung-Chul Han y la contemplación"
+        "timeSec": 980,
+        "label": "16:20 · Qué revela una relectura después de años"
       }
-    ],
-    "paragraphs": [
-      "Nos hemos acostumbrado a medir nuestros días por la cantidad de pendientes tachados antes de dormir. Incluso la lectura corre el riesgo de convertirse en una competencia de cifras anuales: cuántos libros terminaste este mes, cuántos resúmenes escuchaste al doble de velocidad.",
-      "Pero hay libros que se niegan a ser acelerados. Si los lees con prisa, simplemente se cierran por dentro. Piden una silla cómoda, un teléfono en otra habitación y la disposición de releer un mismo párrafo tres veces hasta que su música interna haga eco.",
-      "En este segundo encuentro exploramos cómo construir pequeñas islas de silencio diario: veinte minutos sin notificaciones, una taza caliente y una conversación honesta con un autor que se tomó años para elegir cada palabra."
     ],
     "comments": [
       {
         "author": "Sofía L.",
-        "text": "Volví a leer con lápiz en mano después de escuchar este episodio. Qué diferencia."
+        "text": "Siempre anoto la ciudad donde estoy terminando cada libro."
       }
     ]
   },
   {
     "id": 2,
     "number": "Ep. 03",
-    "category": "Libros reales",
+    "category": "Pausas necesarias",
     "date": "04 Dic, 2026",
-    "readTime": "7 min de lectura",
-    "durationSec": 1370,
+    "readTime": "4 min de lectura",
+    "durationSec": 1395,
     "initialSec": 0,
-    "title": "Tres libros para acompañar una despedida sin amargura",
-    "shortLabel": "Ep. 03 · Tres libros para acompañar una despedida",
-    "book": "La insoportable levedad del ser — Milan Kundera",
+    "title": "El peso del silencio entre dos capítulos importantes",
+    "shortLabel": "Ep. 03 · El peso del silencio",
+    "book": "El libro del desasosiego — Fernando Pessoa",
     "audioUrl": "",
     "audioName": "",
     "coverUrl": "",
-    "excerpt": "A veces terminar un capítulo exige gratitud más que nostalgia. Repasamos tres novelas que iluminan el arte de soltar a tiempo.",
-    "quote": "“Lo que ocurre una sola vez es como si no hubiera ocurrido nunca, y sin embargo ahí reside toda su belleza.”",
+    "excerpt": "No todo momento de quietud es estancamiento. Aprendemos a habitar los intermedios antes de llenar la agenda con respuestas apresuradas.",
+    "quote": "La pausa no detiene la música: le da forma para que puedas escucharla.",
+    "paragraphs": [
+      "Vivimos rodeados de pantallas que confunden el descanso con el desplazamiento infinito. Cuando finalmente apagamos el ruido, aparece un silencio incómodo que en realidad es el espacio donde decantan las ideas.",
+      "En este episodio leemos fragmentos breves de Fernando Pessoa y exploramos pequeñas rutinas de desconexión: caminar sin audífonos una cuadra, escribir tres líneas a mano al despertar y aceptar que no todas las decisiones tienen que cerrarse hoy.",
+      "Las transiciones piden paciencia. Igual que en la narración literaria, el espacio en blanco antes del siguiente título prepara al lector para recibir lo que viene."
+    ],
     "timestamps": [
       {
-        "timeSec": 95,
-        "label": "01:35 · Primer libro: Kundera y la levedad"
+        "timeSec": 60,
+        "label": "01:00 · Por qué le tememos al tiempo sin agenda"
       },
       {
-        "timeSec": 580,
-        "label": "09:40 · Segundo libro: Natalia Ginzburg"
+        "timeSec": 540,
+        "label": "09:00 · Lectura breve de Pessoa"
       },
       {
-        "timeSec": 1020,
-        "label": "17:00 · Tercer libro: Pedro Páramo y la memoria"
+        "timeSec": 1080,
+        "label": "18:00 · Una pausa práctica para esta semana"
       }
-    ],
-    "paragraphs": [
-      "No todas las despedidas nacen del conflicto; muchas nacen simplemente de haber crecido. Hay etapas, amistades y lugares que cumplieron su propósito luminoso y piden ser cerrados con delicadeza.",
-      "En este capítulo abrimos tres libros de nuestra biblioteca personal que abordan el paso del tiempo sin cinismo: la mirada lúcida de Milan Kundera, la ternura doméstica de Natalia Ginzburg en 'Las pequeñas virtudes' y la memoria poética de Juan Rulfo.",
-      "Conversamos sobre cómo agradecer lo vivido sin aferrarnos a que dure para siempre."
     ],
     "comments": [
       {
-        "author": "Martín C.",
-        "text": "Qué joya recordar 'Las pequeñas virtudes' de Ginzburg. Lo voy a releer este fin de semana."
+        "author": "Tomás P.",
+        "text": "Perfecto para escucharlo un domingo por la mañana con café."
       }
     ]
   },
   {
     "id": 3,
     "number": "Ep. 04",
-    "category": "Pausas necesarias",
+    "category": "Libros reales",
     "date": "27 Nov, 2026",
     "readTime": "5 min de lectura",
-    "durationSec": 1865,
+    "durationSec": 1460,
     "initialSec": 0,
-    "title": "El silencio entre capítulos: aprender a habitar la pausa",
-    "shortLabel": "Ep. 04 · El silencio entre capítulos",
-    "book": "Elogio de la sombra — Jun'ichirō Tanizaki",
+    "title": "Cartas que nunca enviamos: escribir para ordenar el caos",
+    "shortLabel": "Ep. 04 · Cartas que nunca enviamos",
+    "book": "Cartas a un joven poeta — Rainer Maria Rilke",
     "audioUrl": "",
     "audioName": "",
     "coverUrl": "",
-    "excerpt": "En la música, el silencio entre notas es lo que crea el ritmo. En la vida adulta, olvidamos dejar margen en blanco entre una meta y la siguiente.",
-    "quote": "“La belleza no está en el brillo constante, sino en la penumbra donde descansan los ojos.”",
+    "excerpt": "La correspondencia íntima como herramienta de claridad mental y compañía. Una charla sobre preguntas que se habitan con el tiempo.",
+    "quote": "Vive ahora las preguntas; quizá poco a poco, sin advertirlo, vayas viviendo la respuesta.",
+    "paragraphs": [
+      "Escribir una carta que nadie va a recibir tiene una libertad particular: no necesitas convencer, impresionar ni sonar resuelto. Solo poner sobre el papel la verdad tal como se siente en ese instante.",
+      "Revisamos la correspondencia entre Rilke y Franz Xaver Kappus para subrayar la paciencia que exige cualquier proceso creativo o personal. A veces una conversación honesta contigo mismo vale más que diez consejos externos.",
+      "Antes de cerrar el capítulo, te dejamos una consigna sencilla: redactar media página dirigida a la versión de ti que estaba empezando el año."
+    ],
     "timestamps": [
       {
-        "timeSec": 140,
-        "label": "02:20 · Por qué nos incomoda no hacer nada"
+        "timeSec": 50,
+        "label": "00:50 · El valor de escribir sin audiencia"
       },
       {
-        "timeSec": 790,
-        "label": "13:10 · La estética de la penumbra en Tanizaki"
+        "timeSec": 495,
+        "label": "08:15 · Rilke y el arte de esperar respuestas"
       },
       {
-        "timeSec": 1490,
-        "label": "24:50 · Diseñar un domingo sin agenda"
+        "timeSec": 1120,
+        "label": "18:40 · Ejercicio de carta al cierre de ciclo"
       }
     ],
-    "paragraphs": [
-      "Cuando terminas un libro que te marcó profundamente, suele existir un instante natural en el que no puedes empezar otro de inmediato. Necesitas dejar que las imágenes decanten, que los personajes terminen de despedirse en silencio.",
-      "Con nuestras propias etapas ocurre lo mismo, pero rara vez nos concedemos ese intervalo. Saltamos de un proyecto a otro, de una mudanza a otra, llenando cada hueco para no escuchar el eco.",
-      "Inspirados en el clásico ensayo de Jun'ichirō Tanizaki, hablamos de recuperar el valor de la penumbra, del descanso sin culpa y de las conversaciones sin prisa."
-    ],
-    "comments": [
-      {
-        "author": "Elena G.",
-        "text": "La metáfora del espacio en blanco entre capítulos se me quedó grabada."
-      }
-    ]
+    "comments": []
   }
 ];
 
@@ -226,29 +221,29 @@ const defaultBookshelf = [
     "id": 0,
     "tag": "Episodio 01",
     "year": "1929",
-    "title": "Cartas a un joven poeta",
-    "author": "Rainer Maria Rilke",
-    "description": "Sobre aprender a amar las preguntas sin respuesta mientras habitamos la incertidumbre de un nuevo comienzo.",
+    "title": "Una habitación propia",
+    "author": "Virginia Woolf",
+    "description": "Un ensayo luminoso sobre el espacio mental y material necesario para crear y empezar de nuevo.",
     "coverUrl": "",
     "linkedEpisodeId": 0
   },
   {
     "id": 1,
     "tag": "Episodio 02",
-    "year": "2013",
-    "title": "El aroma del tiempo",
-    "author": "Byung-Chul Han",
-    "description": "Un ensayo filosófico sobre por qué la prisa atomiza nuestra atención y cómo recuperar la contemplación.",
+    "year": "2019",
+    "title": "El infinito en un junco",
+    "author": "Irene Vallejo",
+    "description": "Un recorrido cálido por la historia del libro y las personas que lo protegieron a lo largo de los siglos.",
     "coverUrl": "",
     "linkedEpisodeId": 1
   },
   {
     "id": 2,
     "tag": "Episodio 03",
-    "year": "1984",
-    "title": "La insoportable levedad del ser",
-    "author": "Milan Kundera",
-    "description": "Decisiones irrepetibles, despedidas serenas y la belleza frágil de cada capítulo que vivimos una sola vez.",
+    "year": "1982",
+    "title": "El libro del desasosiego",
+    "author": "Fernando Pessoa",
+    "description": "Fragmentos íntimos para leer despacio en tardes lluviosas y hacer las paces con la incertidumbre.",
     "coverUrl": "",
     "linkedEpisodeId": 2
   }

@@ -2,19 +2,43 @@
 // 8. INITIALIZATION & EVENT BINDINGS
 // -----------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
+  try {
+    if (sessionStorage.getItem('cc_admin_unlocked') === '1') {
+      isAdminUnlocked = true;
+      document.body.classList.add('admin-unlocked');
+    }
+  } catch (e) {}
+
   applyTheme();
   applySiteConfig();
   updatePlayerUI();
   initScrubberEvents();
 
-  // Real HTML5 <audio> element event sync
-  const realAudio = getRealAudioEl();
-  realAudio.addEventListener('loadedmetadata', () => {
-    const ep = episodes[currentEpisodeIndex];
-    if (ep && isFinite(realAudio.duration) && realAudio.duration > 1) {
-      ep.durationSec = Math.round(realAudio.duration);
-      updatePlayerUI();
-    }
+  // Secret URL trigger (?admin or #admin) opens the private access dialog
+  const hasAdminParam = new URLSearchParams(window.location.search).has('admin') || window.location.hash === '#admin';
+  if (hasAdminParam) {
+    setTimeout(() => openAdminPanel('hero'), 250);
+  }
+
+  // Secret 5-tap triggers on brand logo & footer "0" emblem (friendly on mobile)
+  const brandLogoLink = document.getElementById('brand-logo-link');
+  if (brandLogoLink) brandLogoLink.addEventListener('click', handleSecretUnlockTap);
+  const footerEmblem = document.getElementById('footer-secret-emblem');
+  if (footerEmblem) footerEmblem.addEventListener('click', handleSecretUnlockTap);
+
+  // Private Admin Auth Form & Backdrop
+  document.getElementById('admin-auth-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    attemptAdminUnlock(document.getElementById('admin-auth-input').value);
+  });
+  document.getElementById('admin-auth-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'admin-auth-modal') closeAdminAuthModal();
+  });
+
+  // Change Admin Access Key Form (inside Theme & Backup tab)
+  document.getElementById('adm-pin-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    updateAdminAccessKey(document.getElementById('adm-new-pin').value);
   });
   realAudio.addEventListener('timeupdate', () => {
     if (!episodes[currentEpisodeIndex]?.audioUrl) return;
@@ -87,6 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (e.key === 'Escape') {
       closeArticleModal();
       closeCodeExplorer();
+      closeAdminAuthModal();
     }
   });
 
